@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical training — Northenden Group Practice</title>
+<meta name="description" content="Northenden Group Practice clinical training portal.">
+<style>
+:root{
+  --bg:#0f2730; --bg2:#13303b; --card:#16323d; --ink:#f2efe9; --mute:#9aadb3;
+  --amber:#e0a24b; --red:#d86a5b; --teal:#4fb0a5; --line:#2c4a54; --good:#4fb0a5;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:44px 20px 90px}
+a{color:inherit;text-decoration:none}
+.eyebrow{letter-spacing:3px;font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase}
+h1{font-size:34px;margin:.15em 0 .1em}
+.lede{color:var(--mute);max-width:52ch;margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.pkg{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:20px;min-height:170px;transition:border-color .15s,transform .15s}
+a.pkg:hover{border-color:var(--amber);transform:translateY(-2px)}
+.pkg.soon{opacity:.6}
+.chip{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;margin-bottom:14px}
+.chip.on{color:var(--good);border:1px solid var(--good)}
+.chip.off{color:var(--mute);border:1px solid var(--line)}
+.pkg h2{font-size:19px;margin:0 0 6px}
+.pkg p{font-size:14px;color:var(--mute);margin:0}
+.go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--amber)}
+footer{margin-top:40px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="eyebrow">Northenden Group Practice</div>
+<h1>Clinical training</h1>
+<p class="lede">Short training modules for the clinical team. Work through a module, pass the quiz, and sign your attestation.</p>
+
+<div class="grid">
+
+  <a class="pkg" href="opioid-safety/">
+    <span class="chip on">Available</span>
+    <h2>High-dose opioid review</h2>
+    <p>Reviewing and safely reducing high-dose opioids, and the risks of combining them with other medicines.</p>
+    <div class="go">Start &rarr;</div>
+  </a>
+
+  <div class="pkg soon">
+    <span class="chip off">Coming soon</span>
+    <h2>Module two</h2>
+    <p>Placeholder for the next training package. Replace this card when it is ready.</p>
+    <div class="go" style="color:var(--mute)">Not yet available</div>
+  </div>
+
+  <div class="pkg soon">
+    <span class="chip off">Coming soon</span>
+    <h2>Module three</h2>
+    <p>Placeholder for a further training package.</p>
+    <div class="go" style="color:var(--mute)">Not yet available</div>
+  </div>
+
+</div>
+
+<footer>Northenden Group Practice &middot; clinical training &middot; draft for review.</footer>
+</div>
+</body>
+</html>

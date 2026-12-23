@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opioid safety training — GP clinical team</title>
+<style>
+:root{
+  --bg:#0f2730; --bg2:#13303b; --card:#16323d; --ink:#f2efe9; --mute:#9aadb3;
+  --amber:#e0a24b; --red:#d86a5b; --teal:#4fb0a5; --line:#2c4a54; --good:#4fb0a5;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:30px 20px 90px}
+a{color:var(--amber)}
+h1{font-size:28px;margin:.2em 0 .1em;line-height:1.2}
+h2{font-size:21px;color:var(--teal);margin:0 0 .5em;display:flex;align-items:baseline;gap:10px}
+h2 .n{font-size:14px;color:var(--amber);font-weight:700;border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+h3{font-size:17px;margin:0 0 .5em}
+.eyebrow{letter-spacing:3px;font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase}
+.lede{color:var(--mute)}
+.sec{margin:38px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+.card.amber{border-color:var(--amber)}
+.card.red{border-color:var(--red);background:#2a1a1a}
+.card.hold{border-style:dashed;border-color:var(--mute)}
+ul.pts{list-style:none;padding:0;margin:0}
+ul.pts li{padding:7px 0 7px 26px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.card.red ul.pts li::before{background:var(--red)}
+.src{margin-top:12px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.rule{height:1px;background:var(--line);border:0;margin:40px 0}
+.q{font-weight:600;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;background:#0e232b;
+  border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:15px;font-family:inherit;cursor:pointer;
+  transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--mute)}
+.fb{margin-top:12px;font-size:14px;padding-left:12px;border-left:3px solid var(--line)}
+.btn{display:inline-block;background:var(--amber);color:#1a1205;border:0;border-radius:9px;padding:12px 20px;
+  font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.progress{position:sticky;top:0;z-index:5;height:4px;background:var(--line)}
+.progress>i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="progress"><i id="bar"></i></div>
+<div class="wrap">
+
+<header class="sec">
+<div class="eyebrow">Opioid safety &nbsp;·&nbsp; GP clinical team</div>
+<h1>High-dose opioid review training</h1>
+<p class="lede">Northenden Group Practice · for everyone who signs repeat prescriptions</p>
+<div class="card amber">
+<strong>How this works.</strong> Read the learning below (about 15 minutes). Each part tells you where it comes from.
+Then take the 16-question quiz. The pass mark is <strong>13 out of 16</strong>. When you pass, you go to a short form
+to sign your attestation, which is what goes in the training record. Do this once a year.
+</div>
+<div class="card">
+<strong>Why the practice is doing this.</strong> For most long-term pain that is not cancer, strong painkillers
+help far less than we once thought, and the risks, especially from combinations of medicines, are now clearer.
+Nationally, more than a million people in England have been on opioids for over three months, and the guidance is
+to review high doses and reduce them where the benefit is unclear. This practice is reviewing its patients on high
+doses as part of its medicines-safety work, with the highest-risk combinations seen first. Everyone who signs
+repeat prescriptions works to the same rules, so a patient gets the same safe answer whoever they see.
+</div>
+</header>
+
+<section class="sec">
+<h2><span class="n">1</span> The learning</h2>
+<div>
+
+<div class="card">
+<h3>Do strong painkillers help long-term pain?</h3>
+<ul class="pts">
+<li>For most long-term pain that is not cancer, there is little evidence that strong painkillers (opioids) help.</li>
+<li>A small number of people do get real benefit, usually at a low dose.</li>
+<li>The sensible way to use them is as a trial against a clear, agreed goal. If they are not meeting that goal, the dose comes down.</li>
+<li>Most patients on high doses got there one reasonable-looking increase at a time, and nobody went back to check the original goal.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware, Faculty of Pain Medicine</a> and its page on <a href="https://fpm.ac.uk/opioids-aware-structured-approach-opioid-prescribing/opioid-trial" target="_blank" rel="noopener">the opioid trial</a>.</div>
+</div>
+
+<div class="card">
+<h3>How much is too much: the practice rules</h3>
+<ul class="pts">
+<li>Above <strong>120&nbsp;mg of oral morphine a day</strong> (or the same in another opioid), the risks go up with no extra benefit. This is the practice's upper limit. Anyone above it needs a plan to reduce.</li>
+<li>Above <strong>50&nbsp;mg a day</strong>, you must write down a clear clinical reason for carrying on, and record that you explained the risks and the patient accepted them.</li>
+<li>Work out the total oral morphine equivalent at <strong>every review</strong>, adding up all the opioids, using the same conversion tool each time. A 150&nbsp;microgram per hour fentanyl patch is about 360&nbsp;mg a day or more, several times the limit.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware, dose thresholds and the balance of harm and benefit</a>.</div>
+</div>
+
+<div class="card">
+<h3>When the medicine has stopped working</h3>
+<ul class="pts">
+<li>If someone is still in a lot of pain on an adequate dose, the pain is not responding to opioids.</li>
+<li>The right move is to reduce, not increase, even if there is nothing else to offer. Pain that has not settled on a high dose is usually no worse when the dose comes down, and is sometimes better.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware</a>.</div>
+</div>
+
+<div class="card">
+<h3>Assessing the patient at review</h3>
+<ul class="pts">
+<li>Ask how the pain affects daily life, and agree one thing they would like to be able to do again. Use that as the measure, not a pain score.</li>
+<li>Ask about alcohol, and whether they have ever taken extra tablets or used extra patches.</li>
+<li>Ask about night-time drowsiness, heavy snoring or pauses in breathing, and whether anyone has noticed.</li>
+<li>Ask about their mood, and about any thoughts of harming themselves.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://fpm.ac.uk/opioids-aware-structured-approach-opioid-prescribing/patient-assessment" target="_blank" rel="noopener">Opioids Aware, patient assessment</a>.</div>
+</div>
+
+<div class="card">
+<h3>Tolerance, more sensitivity to pain, and the gap before the next dose</h3>
+<ul class="pts">
+<li><strong>Tolerance:</strong> over time the same dose does less, so doses tend to creep up. With tolerance, a higher dose does help, at least for a while.</li>
+<li><strong>More sensitivity to pain:</strong> the opioid itself can make the body more sensitive to pain. The sign is that putting the dose up makes the pain worse, not better. This is recognised, though how often it happens is debated.</li>
+<li><strong>The gap before the next dose:</strong> levels fall before the next tablet or patch change, and the body can read that as the pain coming back. The patient asks for more, the dose goes up, and the cycle carries on.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware</a>.</div>
+</div>
+
+<div class="card red">
+<h3>Why this combination is dangerous</h3>
+<ul class="pts">
+<li>A strong painkiller, a nerve-pain medicine (gabapentin or pregabalin), and a sleeping tablet or diazepam all slow the brain down. Taken together, the effect on breathing is greater than any one of them alone.</li>
+<li>Breathing can slow too far during sleep, and at these doses, together, it can be fatal. Alcohol, a chest infection, or an extra dose make it more likely.</li>
+<li>At the review, look at everything that is sedating, including some antihistamines and antidepressants, not just the opioid.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs" target="_blank" rel="noopener">MHRA drug safety guidance on gabapentinoids, benzodiazepines and Z-drugs</a>.</div>
+</div>
+
+<div class="card">
+<h3>How to reduce safely</h3>
+<ul class="pts">
+<li>Go slowly. A common approach is to cut about <strong>10% of the dose every one to two weeks</strong>, then hold at the new dose for a while before the next step.</li>
+<li>The patient can stay at a step for longer if they need to, but the dose does not go back up.</li>
+<li>Never stop suddenly. A sudden stop risks withdrawal, buying opioids elsewhere, and overdose once the body loses its tolerance. If misuse is a worry, shorten the prescription rather than stopping it.</li>
+<li>Ready-made reduction plans, including for fentanyl patches, are published by the Faculty of Pain Medicine.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.ouh.nhs.uk/services/referrals/pain/opioids-chronic-pain/" target="_blank" rel="noopener">Reducing and stopping opioids, Oxford University Hospitals</a>, with reduction templates.</div>
+</div>
+
+<div class="card">
+<h3>Patients near the end of life</h3>
+<ul class="pts">
+<li>Go by the stage the patient is actually at, not by whether the word "palliative" is on their record. Someone called palliative who may live for years is treated the same as any other patient with long-term pain.</li>
+<li>In the last days of life, you stop trying to reduce. Comfort comes first, and doses are set to control symptoms. What you still watch for is a medicine causing harm without easing anything.</li>
+<li>For someone who is life-limited but not yet dying, the review still applies, the aim shifts towards comfort, and the specialist palliative care team should be involved.</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>Driving</h3>
+<ul class="pts">
+<li>It is an offence to drive while impaired by any of these medicines. That covers fentanyl and gabapentin, which have no set blood limit.</li>
+<li>Some medicines do have a set blood limit, including morphine and diazepam. The law gives a medical defence if the medicine was taken as prescribed and the person was not impaired. That defence does not apply to the separate offence of driving while impaired.</li>
+<li>At <strong>10&nbsp;mg of diazepam a day or more</strong> (or the equivalent), tell the patient they may be over the limit, not to drive if they feel at all drowsy, and to take extra care after any increase.</li>
+</ul>
+<div class="src">Where this comes from: <a href="https://www.gov.uk/government/publications/drug-driving-and-medicine-advice-for-healthcare-professionals/drug-driving-guidance-for-healthcare-professionals" target="_blank" rel="noopener">Department for Transport, drug-driving guidance for healthcare professionals</a>.</div>
+</div>
+
+<div class="card">
+<h3>Keeping patients safe, and the reasons that matter to them</h3>
+<ul class="pts">
+<li>Offer take-home naloxone to these patients, and show a family member how to use it. With fentanyl, more than one dose may be needed, so tell them to call 999.</li>
+<li>Used fentanyl patches still hold enough drug to harm a child or a pet. Fold each one in half with the sticky sides together, keep them out of reach, and return them to the pharmacy.</li>
+<li>Ask about mood and thoughts of self-harm at every step, because reducing can be a hard time. Keep one named prescriber and one pharmacy.</li>
+<li>Reasons that tend to matter to patients: over time these medicines lower the body's sex hormones, which can cause tiredness, low mood, less interest in sex, changes to periods, and weaker bones. Most people never link this to the painkiller. Point the conversation at what they would like to be able to do again.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="n">2</span> Quiz <span class="lede" style="font-size:15px;font-weight:400">· 16 questions · pass 13 out of 16</span></h2>
+<p class="lede">Several questions use the same example: a patient on a 150&nbsp;microgram per hour fentanyl patch, gabapentin 600&nbsp;mg twice a day, and diazepam 10&nbsp;mg.</p>
+<div id="quiz"></div>
+
+<div class="card" id="result" style="display:none;text-align:center">
+<div class="lede" style="font-size:15px">Your score</div>
+<div id="score" style="font-size:34px;font-weight:700;margin:4px 0"></div>
+<div id="verdict" style="font-size:16px;margin-bottom:14px"></div>
+<div id="passbox" style="display:none">
+  <p>Last step: sign your attestation so it goes in the training record.</p>
+  <a class="btn" id="formlink" href="ATTESTATION_FORM_URL" target="_blank" rel="noopener">Sign your attestation</a>
+</div>
+<div id="failbox" style="display:none">
+  <p>Have another look at the learning above, then try again.</p>
+  <button class="btn ghost" id="retake">Retake the quiz</button>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+<p class="lede" style="font-size:13px">Northenden Group Practice · opioid safety programme · draft for review. The clinical figures are to be confirmed before this goes live. The attestation form records your name, role and GMC number for the training record.</p>
+
+</div>
+
+<script>
+const QS=[
+ {q:"The patient in the example is in constant pain and asks to increase the gabapentin. What does ongoing pain on this regimen most likely mean?",
+  o:[["The dose is too low and should be increased",0],["The pain is not responding to opioids and the medicines should be reduced",1],["A different opioid is needed",0]],
+  r:"Pain that continues on an adequate dose is not responding to opioids."},
+ {q:"In the example, which single medicine carries the greatest share of the risk to breathing?",
+  o:[["The fentanyl patch",1],["The gabapentin",0],["The diazepam",0]],
+  r:"At about 360 mg of oral morphine a day, the fentanyl is the largest part of the opioid dose."},
+ {q:"Above what daily dose of oral morphine do the risks rise with no added benefit?",
+  o:[["50 mg a day",0],["120 mg a day",1],["300 mg a day",0]],
+  r:"120 mg a day is the recognised high-dose level and the practice's upper limit."},
+ {q:"A patient is still in a lot of pain on an adequate opioid dose, and there is nothing else to offer. What is the right thing to do?",
+  o:[["Keep the opioid going because there is nothing to replace it",0],["Reduce it, and stop it where you can, with support",1],["Switch to a stronger opioid",0]],
+  r:"Having no alternative is not a reason to keep an opioid that is not working."},
+ {q:"A patient keeps missing their reviews. What is the safest way to keep them engaged?",
+  o:[["Stop the prescription until they come in",0],["Shorten how often the prescription is issued, and keep issuing it while you arrange the review",1],["Report them to the police",0]],
+  r:"Stopping suddenly is dangerous. A shorter prescription keeps some leverage without the risk."},
+ {q:"Why is stopping a high-dose fentanyl patch suddenly unsafe?",
+  o:[["It has no risks if the patient agrees",0],["It risks withdrawal, buying opioids elsewhere, and overdose",1],["The only risk is that the pain comes back",0]],
+  r:"These are the known harms of stopping without a plan."},
+ {q:"Which statement about the three types of medicine is correct?",
+  o:[["Only the opioid affects breathing",0],["They all slow the brain, and together they greatly raise the risk to breathing",1],["The combination is safe at steady doses",0]],
+  r:"The combined effect on breathing is the main danger."},
+ {q:"A patient marked \u201cpalliative\u201d is expected to live for several years. Which approach applies?",
+  o:[["Comfort first, no review",0],["The normal review and reduction approach for long-term pain",1],["Reduce straight to nothing",0]],
+  r:"The label is not the trigger. A long life expectancy means the normal review applies."},
+ {q:"In the last days of life (the dying phase), what happens to reducing the dose?",
+  o:[["It carries on as normal",0],["You stop reducing; comfort comes first and doses are set to control symptoms",1],["It is speeded up",0]],
+  r:"In the dying phase, comfort matters more than reducing the dose."},
+ {q:"If you switch a patient off zopiclone 7.5 mg, roughly what dose of diazepam is about the same?",
+  o:[["2 mg",0],["About 5 mg",1],["20 mg",0]],
+  r:"This is a rough match. Adjust to how the patient does afterwards."},
+ {q:"Under the practice policy, what is the upper limit, and what is needed above 50 mg of oral morphine a day?",
+  o:[["A 50 mg limit, with nothing to record below it",0],["A 120 mg upper limit, and above 50 mg a written reason plus a note that the patient accepted the risks",1],["No limit, as long as the patient agrees",0]],
+  r:"120 mg is the upper limit. Above 50 mg you record a reason and that the risks were accepted."},
+ {q:"How should the total oral morphine dose be handled at a review?",
+  o:[["Worked out once, when the patient starts",0],["Worked out and written down at every review, adding up all the opioids, using one agreed conversion tool",1],["Counted for the morphine only, not the patch",0]],
+  r:"A written, consistent total at each review is what drives the whole policy."},
+ {q:"Which sign points to the opioid making the patient more sensitive to pain, rather than simple tolerance?",
+  o:[["The same dose does less over time",0],["Putting the dose up makes the pain worse, not better",1],["It only happens at low doses",0]],
+  r:"With tolerance a higher dose helps for a while. When the opioid raises pain sensitivity, a higher dose makes it worse."},
+ {q:"The medical defence in the drug-driving law:",
+  o:[["Covers both driving over the blood limit and driving while impaired",0],["Covers driving over the blood limit when the medicine is taken as prescribed and the person is not impaired, but not driving while impaired",1],["Means a patient on a prescription can always drive",0]],
+  r:"Taking a medicine as prescribed does not excuse driving while actually impaired."},
+ {q:"How should a patient throw away used fentanyl patches?",
+  o:[["In the ordinary household bin",0],["Folded in half with the sticky sides together, kept away from children and pets, and taken back to the pharmacy",1],["It does not matter, as they hold no drug once used",0]],
+  r:"A used patch still holds enough fentanyl to harm a child or a pet."},
+ {q:"Which effects of long-term opioids give the patient a personal reason to reduce?",
+  o:[["They have no effect on hormones",0],["They lower the body's sex hormones, causing tiredness, low mood, less interest in sex, changes to periods, and weaker bones",1],["They only affect sleep",0]],
+  r:"These effects often matter to patients, and most people never link them to the painkiller."}
+];
+const PASS=13;
+const quiz=document.getElementById('quiz');
+const bar=document.getElementById('bar');
+let answered=0, correct=0;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function build(){
+  quiz.innerHTML=''; answered=0; correct=0;
+  document.getElementById('result').style.display='none';
+  QS.forEach((item,qi)=>{
+    const card=document.createElement('div'); card.className='card';
+    const q=document.createElement('div'); q.className='q'; q.textContent=(qi+1)+'. '+item.q; card.appendChild(q);
+    const opts=document.createElement('div');
+    const correctText=item.o.find(x=>x[1]===1)[0];
+    shuffle(item.o).forEach(([txt,ok])=>{
+      const b=document.createElement('button'); b.className='opt'; b.textContent=txt;
+      b.onclick=()=>{
+        if(card.dataset.done) return; card.dataset.done=1; answered++;
+        if(ok) correct++;
+        [...opts.children].forEach(btn=>{
+          btn.style.cursor='default';
+          const isok=btn.textContent===correctText;
+          if(isok){btn.style.borderColor='var(--good)';btn.style.background='rgba(79,176,165,.14)';}
+          else if(btn===b){btn.style.borderColor='var(--red)';btn.style.background='rgba(216,106,91,.14)';}
+          else btn.style.opacity='.5';
+        });
+        const fb=document.createElement('div'); fb.className='fb';
+        fb.style.borderLeftColor=ok?'var(--good)':'var(--red)';
+        fb.innerHTML='<strong style="color:'+(ok?'var(--good)':'var(--red)')+'">'+(ok?'Correct.':'Not quite.')+'</strong> '+item.r;
+        card.appendChild(fb);
+        bar.style.width=(answered/QS.length*100)+'%';
+        if(answered===QS.length) finish();
+      };
+      opts.appendChild(b);
+    });
+    card.appendChild(opts); quiz.appendChild(card);
+  });
+}
+function finish(){
+  const res=document.getElementById('result'); res.style.display='block';
+  document.getElementById('score').textContent=correct+' / '+QS.length;
+  const pass=correct>=PASS;
+  document.getElementById('verdict').textContent=pass?'Pass. Well done.':'Below the pass mark of '+PASS+'.';
+  document.getElementById('verdict').style.color=pass?'var(--good)':'var(--red)';
+  document.getElementById('passbox').style.display=pass?'block':'none';
+  document.getElementById('failbox').style.display=pass?'none':'block';
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('retake').onclick=()=>{bar.style.width='0';build();window.scrollTo({top:document.getElementById('quiz').offsetTop-80,behavior:'smooth'});};
+build();
+</script>
+</body>
+</html>
