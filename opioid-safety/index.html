@@ -45,9 +45,11 @@ ul.pts li::before{content:"";position:absolute;left:3px;top:15px;width:8px;heigh
 .progress{position:sticky;top:0;z-index:5;height:4px;background:var(--line)}
 .progress>i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#ngp-app{display:none}
 </style>
 </head>
 <body>
+<div id="ngp-app">
 <div class="progress"><i id="bar"></i></div>
 <div class="wrap">
 
@@ -189,7 +191,8 @@ repeat prescriptions works to the same rules, so a patient gets the same safe an
 <div id="verdict" style="font-size:16px;margin-bottom:14px"></div>
 <div id="passbox" style="display:none">
   <p>Last step: sign your attestation so it goes in the training record.</p>
-  <a class="btn" id="formlink" href="ATTESTATION_FORM_URL" target="_blank" rel="noopener">Sign your attestation</a>
+  <button class="btn" id="attestBtn">Sign your attestation</button>
+  <div id="attestMsg" class="lede" style="margin-top:10px"></div>
 </div>
 <div id="failbox" style="display:none">
   <p>Have another look at the learning above, then try again.</p>
@@ -199,8 +202,9 @@ repeat prescriptions works to the same rules, so a patient gets the same safe an
 </section>
 
 <hr class="rule">
-<p class="lede" style="font-size:13px">Northenden Group Practice · opioid safety programme · draft for review. The clinical figures are to be confirmed before this goes live. The attestation form records your name, role and GMC number for the training record.</p>
+<p class="lede" style="font-size:13px">Northenden Group Practice · opioid safety programme · draft for review. The clinical figures are to be confirmed before this goes live. The attestation form records your name, email, score and the date for the training record.</p>
 
+</div>
 </div>
 
 <script>
@@ -305,6 +309,33 @@ function finish(){
 }
 document.getElementById('retake').onclick=()=>{bar.style.width='0';build();window.scrollTo({top:document.getElementById('quiz').offsetTop-80,behavior:'smooth'});};
 build();
+
+/* attestation submit (user is signed in via the gate) */
+function submitAttestation(){
+  var u = window.netlifyIdentity && netlifyIdentity.currentUser();
+  var btn = document.getElementById('attestBtn');
+  var msg = document.getElementById('attestMsg');
+  if(!u){ msg.textContent='Please sign in again to record your attestation.'; return; }
+  btn.disabled=true; btn.textContent='Recording\u2026';
+  var data=new URLSearchParams();
+  data.set('form-name','training-attestation');
+  data.set('name',(u.user_metadata&&u.user_metadata.full_name)||'');
+  data.set('email',u.email||'');
+  data.set('module','High-dose opioid review');
+  data.set('score',correct+' / '+QS.length);
+  data.set('result','pass');
+  data.set('timestamp',new Date().toISOString());
+  data.set('bot-field','');
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()})
+    .then(function(r){ if(!r.ok) throw new Error(r.status);
+      msg.innerHTML='<strong style="color:var(--good)">Recorded.</strong> Your attestation is in the training record.';
+      btn.style.display='none'; })
+    .catch(function(){ btn.disabled=false; btn.textContent='Sign your attestation';
+      msg.textContent='Sorry, that did not save. Please try again.'; });
+}
+var _ab=document.getElementById('attestBtn'); if(_ab) _ab.addEventListener('click',submitAttestation);
 </script>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script src="/assets/gate.js"></script>
 </body>
 </html>
