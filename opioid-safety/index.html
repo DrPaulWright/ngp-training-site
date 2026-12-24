@@ -310,24 +310,20 @@ function finish(){
 document.getElementById('retake').onclick=()=>{bar.style.width='0';build();window.scrollTo({top:document.getElementById('quiz').offsetTop-80,behavior:'smooth'});};
 build();
 
-/* attestation submit (user is signed in via the gate) */
+/* attestation submit — records via the shared gate helper (Cloudflare) */
 function submitAttestation(){
-  var u = window.netlifyIdentity && netlifyIdentity.currentUser();
   var btn = document.getElementById('attestBtn');
   var msg = document.getElementById('attestMsg');
-  if(!u){ msg.textContent='Please sign in again to record your attestation.'; return; }
+  if(typeof window.ngpRecord !== 'function'){ msg.textContent='Records are not available right now. Please try again shortly.'; return; }
   btn.disabled=true; btn.textContent='Recording\u2026';
-  var data=new URLSearchParams();
-  data.set('form-name','training-attestation');
-  data.set('name',(u.user_metadata&&u.user_metadata.full_name)||'');
-  data.set('email',u.email||'');
-  data.set('module','High-dose opioid review');
-  data.set('score',correct+' / '+QS.length);
-  data.set('result','pass');
-  data.set('timestamp',new Date().toISOString());
-  data.set('bot-field','');
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data.toString()})
-    .then(function(r){ if(!r.ok) throw new Error(r.status);
+  window.ngpRecord({
+    record:'training-attestation',
+    module:'High-dose opioid review',
+    score: correct+' / '+QS.length,
+    result:'pass',
+    timestamp:new Date().toISOString()
+  })
+    .then(function(){
       msg.innerHTML='<strong style="color:var(--good)">Recorded.</strong> Your attestation is in the training record.';
       btn.style.display='none'; })
     .catch(function(){ btn.disabled=false; btn.textContent='Sign your attestation';
@@ -335,7 +331,6 @@ function submitAttestation(){
 }
 var _ab=document.getElementById('attestBtn'); if(_ab) _ab.addEventListener('click',submitAttestation);
 </script>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <script src="/assets/gate.js"></script>
 </body>
 </html>
