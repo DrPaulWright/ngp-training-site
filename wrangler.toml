@@ -1,6 +1,7 @@
 name = "ngp-training-site"
 compatibility_date = "2026-12-01"
 
-# Serve the repository as a static site (no server code).
+# Serve only the public/ folder as a static site (no server code).
+# Keeps .git, config and docs out of what gets published.
 [assets]
-directory = "./"
+directory = "./public"
