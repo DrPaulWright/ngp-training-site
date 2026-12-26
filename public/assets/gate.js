@@ -72,7 +72,7 @@
 
   function unlock() {
     var app = document.getElementById("ngp-app");
-    if (app) app.style.display = "";
+    if (app) app.style.display = "block"; /* inline style overrides the #ngp-app{display:none} rule */
     var g = document.getElementById("ngp-gate");
     if (g) g.parentNode.removeChild(g);
   }
