@@ -45,6 +45,11 @@ ul.pts li::before{content:"";position:absolute;left:3px;top:15px;width:8px;heigh
 .progress{position:sticky;top:0;z-index:5;height:4px;background:var(--line)}
 .progress>i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+table.ome{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+table.ome th,table.ome td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.ome th{background:#0e232b;color:var(--amber);font-weight:700}
+table.ome td{color:var(--ink)}
+table.ome em{color:var(--mute);font-style:italic}
 #ngp-app{display:none}
 </style>
 </head>
@@ -66,11 +71,14 @@ to sign your attestation, which is what goes in the training record. Do this onc
 </div>
 <div class="card">
 <strong>Why the practice is doing this.</strong> For most long-term pain that is not cancer, strong painkillers
-help far less than we once thought, and the risks, especially from combinations of medicines, are now clearer.
-Nationally, more than a million people in England have been on opioids for over three months, and the guidance is
-to review high doses and reduce them where the benefit is unclear. This practice is reviewing its patients on high
-doses as part of its medicines-safety work, with the highest-risk combinations seen first. Everyone who signs
-repeat prescriptions works to the same rules, so a patient gets the same safe answer whoever they see.
+help far less than once thought, and the harms, especially from combinations of medicines, are now clearer.
+The scale is large: over a million people in England have been prescribed opioids for more than three months, and
+in 2017/18 one in four adults were prescribed a medicine that can cause dependence or withdrawal. Prescribing of
+high-dose and long-acting opioids rose 457% between 1998 and 2018, and opioid-related hospital admissions rose 49%
+between 2008 and 2018. For chronic primary pain, NICE guidance (NG193) advises against starting opioids and reviewing them where someone is already taking them. This practice is reviewing its patients on high doses as part of its medicines-safety work, the
+highest-risk combinations first. Everyone who signs repeat prescriptions works to the same rules, so a patient
+gets the same safe answer whoever they see.
+<div class="src">Sources: <a href="https://www.england.nhs.uk/long-read/reducing-long-term-opioid-use/" target="_blank" rel="noopener">NHS England, long-term opioid use</a>; <a href="https://www.england.nhs.uk/2023/03/opioid-prescriptions-cut-by-almost-half-a-million-in-four-years-as-nhs-continues-crackdown/" target="_blank" rel="noopener">NHS England / PHE 2019 review</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10278447/" target="_blank" rel="noopener">rise in high-dose prescribing and harms</a>; <a href="https://www.nice.org.uk/guidance/ng193" target="_blank" rel="noopener">NICE NG193, chronic primary pain</a>.</div>
 </div>
 </header>
 
@@ -90,13 +98,25 @@ repeat prescriptions works to the same rules, so a patient gets the same safe an
 </div>
 
 <div class="card">
-<h3>How much is too much: the practice rules</h3>
+<h3>How much is too much, and how to measure it</h3>
 <ul class="pts">
-<li>Above <strong>120&nbsp;mg of oral morphine a day</strong> (or the same in another opioid), the risks go up with no extra benefit. This is the practice's upper limit. Anyone above it needs a plan to reduce.</li>
-<li>Above <strong>50&nbsp;mg a day</strong>, you must write down a clear clinical reason for carrying on, and record that you explained the risks and the patient accepted them.</li>
-<li>Work out the total oral morphine equivalent at <strong>every review</strong>, adding up all the opioids, using the same conversion tool each time. A 150&nbsp;microgram per hour fentanyl patch is about 360&nbsp;mg a day or more, several times the limit.</li>
+<li>Work out the total <strong>oral morphine equivalent (OME)</strong> at every review, adding up all the opioids and using the same conversion each time. The table below converts the common medicines.</li>
+<li>Around <strong>50&nbsp;mg OME a day</strong>: above this, higher doses are unlikely to add much relief. Review at least annually, record a clear clinical reason for continuing, and note that the risks were discussed and accepted.</li>
+<li>Around <strong>120&nbsp;mg OME a day</strong>: national guidance treats this as a ceiling for an otherwise healthy adult, above which the risk of harm rises with no added benefit. Anyone above it needs a plan to reduce. The ceiling is lower in renal or hepatic impairment, at the extremes of age, or at low weight.</li>
+<li>A 150&nbsp;microgram per hour fentanyl patch is about <strong>360&nbsp;mg OME a day</strong>, three times the ceiling.</li>
 </ul>
-<div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware, dose thresholds and the balance of harm and benefit</a>.</div>
+<table class="ome">
+<tr><th>Medicine (oral unless stated)</th><th>Multiply daily dose by</th><th>So&hellip;</th></tr>
+<tr><td>Morphine</td><td>1</td><td>30&nbsp;mg = 30&nbsp;mg OME</td></tr>
+<tr><td>Codeine</td><td>0.1</td><td>240&nbsp;mg (max) = 24&nbsp;mg OME</td></tr>
+<tr><td>Dihydrocodeine</td><td>0.1</td><td>240&nbsp;mg = 24&nbsp;mg OME</td></tr>
+<tr><td>Tramadol</td><td>0.1</td><td>400&nbsp;mg (max) = 40&nbsp;mg OME</td></tr>
+<tr><td>Oxycodone</td><td>1.5</td><td>20&nbsp;mg = 30&nbsp;mg OME</td></tr>
+<tr><td>Fentanyl patch</td><td>2.4 per microgram/hour</td><td>25&nbsp;mcg/hr &asymp; 60&nbsp;mg; 50&nbsp;mcg/hr &asymp; 120&nbsp;mg OME</td></tr>
+<tr><td>Buprenorphine patch</td><td>2.4 per microgram/hour</td><td>10&nbsp;mcg/hr &asymp; 24&nbsp;mg; 20&nbsp;mcg/hr &asymp; 48&nbsp;mg OME</td></tr>
+</table>
+<p class="lede" style="font-size:13px">These figures are approximate. Equivalence tables are for comparing doses and for review, not a precise tool for switching between opioids.</p>
+<div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware, dose thresholds</a>; conversion factors from the BNF and the <a href="https://www.gov.scot/publications/quality-prescribing-chronic-pain-guide-improvement-2026-2029/pages/16/" target="_blank" rel="noopener">UK opioid dose conversion chart</a>.</div>
 </div>
 
 <div class="card">
@@ -135,8 +155,9 @@ repeat prescriptions works to the same rules, so a patient gets the same safe an
 <li>A strong painkiller, a nerve-pain medicine (gabapentin or pregabalin), and a sleeping tablet or diazepam all slow the brain down. Taken together, the effect on breathing is greater than any one of them alone.</li>
 <li>Breathing can slow too far during sleep, and at these doses, together, it can be fatal. Alcohol, a chest infection, or an extra dose make it more likely.</li>
 <li>At the review, look at everything that is sedating, including some antihistamines and antidepressants, not just the opioid.</li>
+<li>The numbers bear this out: co-prescribing a benzodiazepine with an opioid carries roughly a <strong>three-fold increase in the risk of overdose death</strong>, and gabapentinoids can <strong>reduce tolerance to opioids</strong>, making the combination fatal. A gabapentinoid had been co-prescribed with an opioid in about a <strong>quarter of gabapentinoid-related deaths in England</strong>; they were reclassified as controlled drugs in 2019.</li>
 </ul>
-<div class="src">Where this comes from: <a href="https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs" target="_blank" rel="noopener">MHRA drug safety guidance on gabapentinoids, benzodiazepines and Z-drugs</a>.</div>
+<div class="src">Where this comes from: <a href="https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs" target="_blank" rel="noopener">MHRA guidance on gabapentinoids, benzodiazepines and Z-drugs</a>; <a href="https://www.bristol.ac.uk/news/2019/november/benzodiazepines-.html" target="_blank" rel="noopener">benzodiazepine co-prescribing and overdose risk</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/35435281/" target="_blank" rel="noopener">gabapentinoid fatalities in England</a>.</div>
 </div>
 
 <div class="card">
@@ -219,7 +240,7 @@ const QS=[
   r:"At about 360 mg of oral morphine a day, the fentanyl is the largest part of the opioid dose."},
  {q:"Above what daily dose of oral morphine do the risks rise with no added benefit?",
   o:[["50 mg a day",0],["120 mg a day",1],["300 mg a day",0]],
-  r:"120 mg a day is the recognised high-dose level and the practice's upper limit."},
+  r:"120 mg OME a day is the recognised high-dose ceiling in national guidance."},
  {q:"A patient is still in a lot of pain on an adequate opioid dose, and there is nothing else to offer. What is the right thing to do?",
   o:[["Keep the opioid going because there is nothing to replace it",0],["Reduce it, and stop it where you can, with support",1],["Switch to a stronger opioid",0]],
   r:"Having no alternative is not a reason to keep an opioid that is not working."},
