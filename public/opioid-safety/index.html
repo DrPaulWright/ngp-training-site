@@ -6,50 +6,62 @@
 <title>Opioid safety training — GP clinical team</title>
 <style>
 :root{
-  --bg:#0f2730; --bg2:#13303b; --card:#16323d; --ink:#f2efe9; --mute:#9aadb3;
-  --amber:#e0a24b; --red:#d86a5b; --teal:#4fb0a5; --line:#2c4a54; --good:#4fb0a5;
+  --bg:#eef2f7; --card:#ffffff; --ink:#1b2b38; --mute:#5c6b75;
+  --navy:#14365f; --teal:#2f8f86; --line:#dce4ec;
+  --amber:#b8791b; --red:#c0564a; --good:#2f8f86;
+  --panel-amber:#fbf4e6; --panel-red:#fbeeec; --panel-navy:#eef3f9;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);
+body{background:var(--bg);color:var(--ink);
   font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
   line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:780px;margin:0 auto;padding:30px 20px 90px}
-a{color:var(--amber)}
-h1{font-size:28px;margin:.2em 0 .1em;line-height:1.2}
-h2{font-size:21px;color:var(--teal);margin:0 0 .5em;display:flex;align-items:baseline;gap:10px}
-h2 .n{font-size:14px;color:var(--amber);font-weight:700;border:1px solid var(--line);border-radius:7px;padding:2px 8px}
-h3{font-size:17px;margin:0 0 .5em}
-.eyebrow{letter-spacing:3px;font-size:12px;font-weight:700;color:var(--amber);text-transform:uppercase}
+.wrap{max-width:800px;margin:0 auto;padding:30px 20px 90px}
+a{color:var(--navy)}
+h1{font-size:30px;margin:.2em 0 .1em;line-height:1.2;color:var(--navy);font-weight:800}
+h2{font-size:22px;color:var(--navy);margin:0 0 .6em;display:flex;align-items:center;gap:12px;font-weight:700}
+h2 .n{font-size:15px;color:#fff;font-weight:700;background:var(--navy);border-radius:8px;padding:3px 11px;line-height:1.4}
+h3{font-size:18px;margin:0 0 .5em;color:var(--navy);font-weight:700}
+.eyebrow{letter-spacing:2.5px;font-size:12px;font-weight:700;color:var(--teal);text-transform:uppercase}
 .lede{color:var(--mute)}
 .sec{margin:38px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
-.card.amber{border-color:var(--amber)}
-.card.red{border-color:var(--red);background:#2a1a1a}
-.card.hold{border-style:dashed;border-color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:14px 0;
+  box-shadow:0 1px 3px rgba(20,54,95,.05)}
+.card.amber{background:var(--panel-amber);border-color:#ecd9b0}
+.card.red{background:var(--panel-red);border-color:#eac3bd;border-left:4px solid var(--red)}
+.card.gate{background:var(--panel-navy);border-color:#cdddef;text-align:center}
 ul.pts{list-style:none;padding:0;margin:0}
 ul.pts li{padding:7px 0 7px 26px;position:relative}
-ul.pts li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+ul.pts li::before{content:"";position:absolute;left:3px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
 .card.red ul.pts li::before{background:var(--red)}
 .src{margin-top:12px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.src a{color:var(--mute);text-decoration:underline}
 .rule{height:1px;background:var(--line);border:0;margin:40px 0}
 .q{font-weight:600;margin-bottom:12px}
-.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;background:#0e232b;
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 14px;background:#f6f9fc;
   border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:15px;font-family:inherit;cursor:pointer;
   transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--mute)}
+.opt:hover{border-color:var(--navy)}
 .fb{margin-top:12px;font-size:14px;padding-left:12px;border-left:3px solid var(--line)}
-.btn{display:inline-block;background:var(--amber);color:#1a1205;border:0;border-radius:9px;padding:12px 20px;
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:12px 22px;
   font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{background:#0f2748}
+.btn.ghost{background:transparent;border:1px solid var(--navy);color:var(--navy)}
 .progress{position:sticky;top:0;z-index:5;height:4px;background:var(--line)}
-.progress>i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}
+.progress>i{display:block;height:100%;width:0;background:var(--navy);transition:width .3s}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-table.ome{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+table.ome{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;background:#fff}
 table.ome th,table.ome td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-table.ome th{background:#0e232b;color:var(--amber);font-weight:700}
+table.ome th{background:var(--navy);color:#fff;font-weight:700}
 table.ome td{color:var(--ink)}
 table.ome em{color:var(--mute);font-style:italic}
+.stat{background:#fbf4e6;color:var(--navy);font-weight:700;padding:0 3px;border-radius:3px}
+.check{margin-top:14px;background:var(--panel-navy);border:1px solid #cdddef;border-radius:9px;padding:12px 14px}
+.card.red .check{background:#fff;border-color:var(--line)}
+.checkq{margin:0 0 8px;font-weight:600;font-size:14px}
+.check .tf{display:inline-block;margin:0 8px 8px 0;padding:7px 18px;background:#fff;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--navy)}
+.check .tf:hover{border-color:var(--navy)}
+.check .cfb{margin-top:6px;font-size:13.5px;padding-left:10px;border-left:3px solid var(--line)}
 #ngp-app{display:none}
 </style>
 </head>
@@ -70,14 +82,16 @@ Then take the 16-question quiz. The pass mark is <strong>13 out of 16</strong>. 
 to sign your attestation, which is what goes in the training record. Do this once a year.
 </div>
 <div class="card">
-<strong>Why the practice is doing this.</strong> For most long-term pain that is not cancer, strong painkillers
-help far less than once thought, and the harms, especially from combinations of medicines, are now clearer.
-The scale is large: over a million people in England have been prescribed opioids for more than three months, and
-in 2017/18 one in four adults were prescribed a medicine that can cause dependence or withdrawal. Prescribing of
-high-dose and long-acting opioids rose 457% between 1998 and 2018, and opioid-related hospital admissions rose 49%
-between 2008 and 2018. For chronic primary pain, NICE guidance (NG193) advises against starting opioids and reviewing them where someone is already taking them. This practice is reviewing its patients on high doses as part of its medicines-safety work, the
-highest-risk combinations first. Everyone who signs repeat prescriptions works to the same rules, so a patient
-gets the same safe answer whoever they see.
+<h3>Why the practice is doing this</h3>
+<p>For most long-term pain that is not cancer, strong painkillers help far less than once thought, and the harms, especially from combinations of medicines, are now clearer.</p>
+<ul class="pts">
+<li><span class="stat">Over a million people</span> in England have been prescribed opioids for more than three months.</li>
+<li>In 2017/18, <span class="stat">one in four adults</span> were prescribed a medicine that can cause dependence or withdrawal.</li>
+<li>Prescribing of high-dose and long-acting opioids rose <span class="stat">457%</span> between 1998 and 2018.</li>
+<li>Opioid-related hospital admissions rose <span class="stat">49%</span> between 2008 and 2018.</li>
+<li>For chronic primary pain, NICE guidance (NG193) advises against starting opioids, and reviewing them where someone is already taking them.</li>
+</ul>
+<p>This practice is reviewing its patients on high doses as part of its medicines-safety work, the highest-risk combinations first. Everyone who signs repeat prescriptions works to the same approach, so a patient gets the same safe answer whoever they see.</p>
 <div class="src">Sources: <a href="https://www.england.nhs.uk/long-read/reducing-long-term-opioid-use/" target="_blank" rel="noopener">NHS England, long-term opioid use</a>; <a href="https://www.england.nhs.uk/2023/03/opioid-prescriptions-cut-by-almost-half-a-million-in-four-years-as-nhs-continues-crackdown/" target="_blank" rel="noopener">NHS England / PHE 2019 review</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10278447/" target="_blank" rel="noopener">rise in high-dose prescribing and harms</a>; <a href="https://www.nice.org.uk/guidance/ng193" target="_blank" rel="noopener">NICE NG193, chronic primary pain</a>.</div>
 </div>
 </header>
@@ -95,6 +109,9 @@ gets the same safe answer whoever they see.
 <li>Most patients on high doses got there one reasonable-looking increase at a time, and nobody went back to check the original goal.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware, Faculty of Pain Medicine</a> and its page on <a href="https://fpm.ac.uk/opioids-aware-structured-approach-opioid-prescribing/opioid-trial" target="_blank" rel="noopener">the opioid trial</a>.</div>
+<div class="check" data-answer="true" data-why="That is the core point. A few people benefit, usually at a low dose, but for most, opioids do little for long-term non-cancer pain.">
+<p class="checkq">True or false: for most long-term pain that is not cancer, there is little good evidence that strong painkillers help.</p>
+</div>
 </div>
 
 <div class="card">
@@ -117,6 +134,9 @@ gets the same safe answer whoever they see.
 </table>
 <p class="lede" style="font-size:13px">These figures are approximate. Equivalence tables are for comparing doses and for review, not a precise tool for switching between opioids.</p>
 <div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware, dose thresholds</a>; conversion factors from the BNF and the <a href="https://www.gov.scot/publications/quality-prescribing-chronic-pain-guide-improvement-2026-2029/pages/16/" target="_blank" rel="noopener">UK opioid dose conversion chart</a>.</div>
+<div class="check" data-answer="true" data-why="120 mg OME a day is the recognised ceiling for an otherwise healthy adult, and lower in renal or hepatic impairment or at the extremes of age or weight.">
+<p class="checkq">True or false: above about 120 mg OME a day, the risk of harm rises with no added benefit.</p>
+</div>
 </div>
 
 <div class="card">
@@ -126,6 +146,9 @@ gets the same safe answer whoever they see.
 <li>The right move is to reduce, not increase, even if there is nothing else to offer. Pain that has not settled on a high dose is usually no worse when the dose comes down, and is sometimes better.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware</a>.</div>
+<div class="check" data-answer="false" data-why="Pain that persists on an adequate dose is not responding to opioids. The right move is to reduce, not increase.">
+<p class="checkq">True or false: if a patient is still in a lot of pain on an adequate opioid dose, the dose should be increased.</p>
+</div>
 </div>
 
 <div class="card">
@@ -137,6 +160,9 @@ gets the same safe answer whoever they see.
 <li>Ask about their mood, and about any thoughts of harming themselves.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://fpm.ac.uk/opioids-aware-structured-approach-opioid-prescribing/patient-assessment" target="_blank" rel="noopener">Opioids Aware, patient assessment</a>.</div>
+<div class="check" data-answer="true" data-why="Agree one thing the patient would like to be able to do again, and use that as the measure rather than a pain score.">
+<p class="checkq">True or false: at review, an agreed functional goal is a better measure than a pain score.</p>
+</div>
 </div>
 
 <div class="card">
@@ -147,6 +173,9 @@ gets the same safe answer whoever they see.
 <li><strong>The gap before the next dose:</strong> levels fall before the next tablet or patch change, and the body can read that as the pain coming back. The patient asks for more, the dose goes up, and the cycle carries on.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://www.fpm.ac.uk/opioids-aware" target="_blank" rel="noopener">Opioids Aware</a>.</div>
+<div class="check" data-answer="true" data-why="With tolerance a higher dose helps for a while. When the opioid increases pain sensitivity, putting the dose up makes the pain worse.">
+<p class="checkq">True or false: if raising the dose makes the pain worse, that points to the opioid increasing pain sensitivity rather than simple tolerance.</p>
+</div>
 </div>
 
 <div class="card red">
@@ -155,9 +184,12 @@ gets the same safe answer whoever they see.
 <li>A strong painkiller, a nerve-pain medicine (gabapentin or pregabalin), and a sleeping tablet or diazepam all slow the brain down. Taken together, the effect on breathing is greater than any one of them alone.</li>
 <li>Breathing can slow too far during sleep, and at these doses, together, it can be fatal. Alcohol, a chest infection, or an extra dose make it more likely.</li>
 <li>At the review, look at everything that is sedating, including some antihistamines and antidepressants, not just the opioid.</li>
-<li>The numbers bear this out: co-prescribing a benzodiazepine with an opioid carries roughly a <strong>three-fold increase in the risk of overdose death</strong>, and gabapentinoids can <strong>reduce tolerance to opioids</strong>, making the combination fatal. A gabapentinoid had been co-prescribed with an opioid in about a <strong>quarter of gabapentinoid-related deaths in England</strong>; they were reclassified as controlled drugs in 2019.</li>
+<li>The numbers bear this out: co-prescribing a benzodiazepine with an opioid carries roughly a <strong class="stat">three-fold increase in the risk of overdose death</strong>, and gabapentinoids can <strong>reduce tolerance to opioids</strong>, making the combination fatal. A gabapentinoid had been co-prescribed with an opioid in about a <strong class="stat">quarter of gabapentinoid-related deaths in England</strong>; they were reclassified as controlled drugs in 2019.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://www.gov.uk/drug-safety-update/improving-information-supplied-with-gabapentinoids-pregabalin-slash-gabapentin-benzodiazepines-and-z-drugs" target="_blank" rel="noopener">MHRA guidance on gabapentinoids, benzodiazepines and Z-drugs</a>; <a href="https://www.bristol.ac.uk/news/2019/november/benzodiazepines-.html" target="_blank" rel="noopener">benzodiazepine co-prescribing and overdose risk</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/35435281/" target="_blank" rel="noopener">gabapentinoid fatalities in England</a>.</div>
+<div class="check" data-answer="true" data-why="The combined effect on breathing is the danger. Adding a benzodiazepine to an opioid carries roughly a three-fold increase in the risk of overdose death.">
+<p class="checkq">True or false: co-prescribing a benzodiazepine with an opioid roughly triples the risk of overdose death.</p>
+</div>
 </div>
 
 <div class="card">
@@ -169,6 +201,9 @@ gets the same safe answer whoever they see.
 <li>Ready-made reduction plans, including for fentanyl patches, are published by the Faculty of Pain Medicine.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://www.ouh.nhs.uk/services/referrals/pain/opioids-chronic-pain/" target="_blank" rel="noopener">Reducing and stopping opioids, Oxford University Hospitals</a>, with reduction templates.</div>
+<div class="check" data-answer="false" data-why="Never stop suddenly. It risks withdrawal, buying opioids elsewhere, and overdose once tolerance is lost. Reduce slowly, about 10% every one to two weeks.">
+<p class="checkq">True or false: a high-dose opioid can be stopped suddenly as long as the patient agrees.</p>
+</div>
 </div>
 
 <div class="card">
@@ -178,6 +213,9 @@ gets the same safe answer whoever they see.
 <li>In the last days of life, you stop trying to reduce. Comfort comes first, and doses are set to control symptoms. What you still watch for is a medicine causing harm without easing anything.</li>
 <li>For someone who is life-limited but not yet dying, the review still applies, the aim shifts towards comfort, and the specialist palliative care team should be involved.</li>
 </ul>
+<div class="check" data-answer="true" data-why="The label is not the trigger. A long life expectancy means the normal review and reduction approach applies.">
+<p class="checkq">True or false: a patient labelled palliative who may live for years should be managed like any other patient with long-term pain.</p>
+</div>
 </div>
 
 <div class="card">
@@ -188,6 +226,9 @@ gets the same safe answer whoever they see.
 <li>At <strong>10&nbsp;mg of diazepam a day or more</strong> (or the equivalent), tell the patient they may be over the limit, not to drive if they feel at all drowsy, and to take extra care after any increase.</li>
 </ul>
 <div class="src">Where this comes from: <a href="https://www.gov.uk/government/publications/drug-driving-and-medicine-advice-for-healthcare-professionals/drug-driving-guidance-for-healthcare-professionals" target="_blank" rel="noopener">Department for Transport, drug-driving guidance for healthcare professionals</a>.</div>
+<div class="check" data-answer="false" data-why="The medical defence covers driving over a blood limit when the medicine is taken as prescribed and the person is not impaired. It does not cover the separate offence of driving while impaired.">
+<p class="checkq">True or false: taking a medicine exactly as prescribed is a complete defence to any drug-driving offence.</p>
+</div>
 </div>
 
 <div class="card">
@@ -198,12 +239,23 @@ gets the same safe answer whoever they see.
 <li>Ask about mood and thoughts of self-harm at every step, because reducing can be a hard time. Keep one named prescriber and one pharmacy.</li>
 <li>Reasons that tend to matter to patients: over time these medicines lower the body's sex hormones, which can cause tiredness, low mood, less interest in sex, changes to periods, and weaker bones. Most people never link this to the painkiller. Point the conversation at what they would like to be able to do again.</li>
 </ul>
+<div class="check" data-answer="false" data-why="A used patch still holds enough fentanyl to harm a child or a pet. Fold it with the sticky sides together, keep it out of reach, and return it to the pharmacy.">
+<p class="checkq">True or false: once used, a fentanyl patch holds no drug and can safely go in the household bin.</p>
+</div>
 </div>
 
 </div>
 </section>
 
-<section class="sec">
+<section class="sec" id="quizgate">
+<div class="card gate">
+<h3>Ready to take the quiz?</h3>
+<p>Take this once you have worked through all the learning above. There are 16 questions and the pass mark is 13 out of 16. You can retake it as many times as you need.</p>
+<button class="btn" id="startQuiz">Start the quiz</button>
+</div>
+</section>
+
+<section class="sec" id="quizsec" style="display:none">
 <h2><span class="n">2</span> Quiz <span class="lede" style="font-size:15px;font-weight:400">· 16 questions · pass 13 out of 16</span></h2>
 <p class="lede">Several questions use the same example: a patient on a 150&nbsp;microgram per hour fentanyl patch, gabapentin 600&nbsp;mg twice a day, and diazepam 10&nbsp;mg.</p>
 <div id="quiz"></div>
@@ -225,7 +277,7 @@ gets the same safe answer whoever they see.
 </section>
 
 <hr class="rule">
-<p class="lede" style="font-size:13px">Northenden Group Practice · opioid safety programme · draft for review. The clinical figures are to be confirmed before this goes live. The attestation form records your name, email, score and the date for the training record.</p>
+<p class="lede" style="font-size:13px">Northenden Group Practice · opioid safety programme · draft for review. The attestation form records your name, email, score and the date for the training record.</p>
 
 </div>
 </div>
@@ -262,9 +314,9 @@ const QS=[
  {q:"If you switch a patient off zopiclone 7.5 mg, roughly what dose of diazepam is about the same?",
   o:[["2 mg",0],["About 5 mg",1],["20 mg",0]],
   r:"This is a rough match. Adjust to how the patient does afterwards."},
- {q:"Under the practice policy, what is the upper limit, and what is needed above 50 mg of oral morphine a day?",
-  o:[["A 50 mg limit, with nothing to record below it",0],["A 120 mg upper limit, and above 50 mg a written reason plus a note that the patient accepted the risks",1],["No limit, as long as the patient agrees",0]],
-  r:"120 mg is the upper limit. Above 50 mg you record a reason and that the risks were accepted."},
+ {q:"What is the recognised high-dose ceiling, and what is needed above 50 mg OME a day?",
+  o:[["A 50 mg limit, with nothing to record below it",0],["A 120 mg ceiling, and above 50 mg a written reason plus a note that the patient accepted the risks",1],["No ceiling, as long as the patient agrees",0]],
+  r:"120 mg OME a day is the recognised ceiling. Above 50 mg you record a reason and that the risks were accepted."},
  {q:"How should the total oral morphine dose be handled at a review?",
   o:[["Worked out once, when the patient starts",0],["Worked out and written down at every review, adding up all the opioids, using one agreed conversion tool",1],["Counted for the morphine only, not the patch",0]],
   r:"A written, consistent total at each review is what drives the whole policy."},
@@ -332,6 +384,47 @@ function finish(){
 }
 document.getElementById('retake').onclick=()=>{bar.style.width='0';build();window.scrollTo({top:document.getElementById('quiz').offsetTop-80,behavior:'smooth'});};
 build();
+
+/* quiz is opt-in: reveal it only when the learner says they are ready */
+(function(){
+  var start=document.getElementById('startQuiz');
+  var gate=document.getElementById('quizgate');
+  var sec=document.getElementById('quizsec');
+  if(start&&sec){ start.addEventListener('click',function(){
+    sec.style.display='block';
+    if(gate) gate.style.display='none';
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }); }
+})();
+
+/* per-section true/false knowledge checks (formative, not scored) */
+(function(){
+  document.querySelectorAll('.check').forEach(function(box){
+    var ans = box.getAttribute('data-answer')==='true';
+    var why = box.getAttribute('data-why')||'';
+    var row = document.createElement('div');
+    [['True',true],['False',false]].forEach(function(pair){
+      var b=document.createElement('button'); b.className='tf'; b.type='button'; b.textContent=pair[0];
+      b.addEventListener('click',function(){
+        if(box.dataset.done) return; box.dataset.done=1;
+        [].forEach.call(row.children,function(btn){
+          btn.style.cursor='default';
+          var isAns = btn.textContent===(ans?'True':'False');
+          if(isAns){btn.style.borderColor='var(--good)';btn.style.background='rgba(47,143,134,.12)';}
+          else if(btn===b){btn.style.borderColor='var(--red)';btn.style.background='rgba(192,86,74,.12)';}
+          else btn.style.opacity='.5';
+        });
+        var ok = pair[1]===ans;
+        var fb=document.createElement('div'); fb.className='cfb';
+        fb.style.borderLeftColor = ok?'var(--good)':'var(--red)';
+        fb.innerHTML='<strong style="color:'+(ok?'var(--good)':'var(--red)')+'">'+(ok?'Correct.':'Not quite.')+'</strong> '+why;
+        box.appendChild(fb);
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  });
+})();
 
 /* attestation submit — records via the shared gate helper (Cloudflare) */
 function submitAttestation(){
